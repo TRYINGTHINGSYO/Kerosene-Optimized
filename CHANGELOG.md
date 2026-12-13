@@ -1,5 +1,11 @@
 # Kerosene changelog
 
+## v0.11.1-alpha+nve.3 · 2026-12-13 · Experimental
+
+Combined PR #161 with NVE.2 tilt handling, No Ragdoll coordination and extended seat and flag tests. Added the NVE.3 identifier and eight-language validation. Added Windows CI, regression checks, release packaging, checksums and safe staging.
+
+See [the custom history](INVENTORY.md) and [installation and rollback](INSTALL.md).
+
 Kerosene was called Vice VI up to 0.4.2-alpha; entries before 0.5.0 use the old names.
 
 Versions follow MAJOR.MINOR.PATCH with a tag while in development (`-alpha`, `-beta`). The version lives in

@@ -1,209 +1,49 @@
-# Kerosene v0.11.1-alpha
+# Kerosene Optimized
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/eb4a60bf-39e7-4843-a749-6da4acd803c0" alt="Kerosene.gg" width="55%">
-</p>
+**v0.11.1-alpha+nve.3 Â· Experimental Â· Windows x64**
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/e334a487-a930-4397-b0fb-c323354dacf3" alt="Kerosene menu: main menu, Player, Vehicle Mods, Vehicle Spawner and Menu Settings" width="100%">
-</p>
+Modified by TRYINGTHINGSYO from [ACDevkit and the Kerosene contributors](https://github.com/ACDevkit/Kerosene) at `9bdbe08`.
 
+An offline story-mode menu for GTA VI, Xbox Series build **1.0.2.1**. Keep your seat during a motorcycle or bicycle crash while retaining normal dismounts. The toggle is off by default.
 
-<p align="center">
-  <a href="https://www.youtube.com/watch?v=_8GTZNQ_laI"><b>▶ Watch the Kerosene 0.9.0 showcase</b></a>
-</p>
+[**Download the experimental update**](https://github.com/TRYINGTHINGSYO/Kerosene-Optimized/releases/tag/v0.11.1-alpha%2Bnve.3) Â· [Install and roll back](INSTALL.md) Â· [All releases](https://github.com/TRYINGTHINGSYO/Kerosene-Optimized/releases) Â· [File inventory](INVENTORY.md) Â· [Changelog](CHANGELOG.md)
 
-A story-mode menu for **GTA VI** (Xbox Series build **1.0.2.1**) running under **VIctory**, **foxhound**, **darner**,
-**larp** (CNF, and its forks: GIMZZY's build, larp-amd, Nerr, MiniXS, LarpCity, bandaid), **Ocean Drive** or **Vodka**,
-built on the **ViceHook** SDK. Offline only.
+![Upstream Kerosene preview](art/kerosene-menu-showcase.png)
 
-**[Download the latest release](https://kerosene.gg/download/)** · [kerosene.gg](https://kerosene.gg) · **Source:** [GitHub](https://github.com/ACDevkit/Kerosene) (mirror: [git.kerosene.gg/ACDevKit/Kerosene](https://git.kerosene.gg/ACDevKit/Kerosene))
+## Custom changes
 
-**Community:** [Discord](https://discord.gg/sDN7XhsYy7) · [Fluxer](https://fluxer.gg/FzUNNmdM) · [YouTube](https://www.youtube.com/@GetKerosene) · [X](https://x.com/KEROSENEGG)
+- Open **Player â†’ Health & Abilities â†’ No Vehicle Ejection**, below No Ragdoll. Remember Options saves the choice.
+- Protect the local driver or passenger every frame. Use the bike query and a model-category fallback. Leave cars and voluntary exits alone.
+- Cover inverted landings and prevent No Ragdoll from clearing the riding task. Restore normal knock-off mode and clear only the flag the plugin added when the rider changes, dismounts or turns protection off.
+- Gate the feature on game build and native availability. The eight locale files include the label and help. Tests cover both seats, flag ownership, reloads and dismounts.
 
-| Your build | You download |
-|---|---|
-| **VIctory**, **foxhound**, **Ocean Drive**, **darner** | [`Kerosene-<version>-victory-darner.zip`](https://kerosene.gg/download/victory-darner) |
-| **larp** (CNF) and its forks: GIMZZY's build, **larp-amd**, **Nerr**, **MiniXS**, LarpCity, **bandaid**; also **Vodka** | `Kerosene-<version>-larp.zip` from [kerosene.gg/download](https://kerosene.gg/download/) |
+## Installation
 
-Not sure? Download either one and run `install.bat`: it finds your game and tells you if it's the wrong zip.
+Use an existing ViceHook setup, close the game and back up the plugin and menu folder. Merge the supplied mods tree, keeping personal settings. Use this menu only in offline story mode.
 
-## New in 0.11.1
+## Measurements and limitations
 
-**The Vehicle section overhauled.** A **Mod Shop** with every slot of the car you're in and every part the game lists
-for it, by the game's own names: Full Upgrade (performance only), Random Look, Back to Stock, and the parts no shop
-sells for it (its police and service versions' parts, or any part in the game for that slot). **Wheels & Tires**: rims,
-81 tire sets, wheel and rim size in inches, width, camber, track width, offset, ride height, tire grip, sidewall and
-tread, Bulletproof Tires. **Saved Vehicles**: the car you're in saved 1:1 (version, paint, wrap, every part) in 10
-slots, up to 200. **Brake Power** 2x to 10x or Instant. **Every version of every vehicle**: Right on any vehicle in the
-Spawner lists its kits and all its presets (3,344 in the game), nine more versions get a row (Police Rhode, Police Garda,
-Lifeguard Verus...), and every vehicle has its real English name. Auto Repair no longer turns turrets back (#130). Built
-on Gamen0ut's #133 (the game's own part lists, from fraustiz's #128); asked for by kellne (#86).
+The simulator observes menu state and native calls. It cannot measure collision physics, speed thresholds or changes to frame time. The original NVE.1 received a VODKA gameplay check. This combined build still needs live driver, passenger, inversion, exit and character-switch checks, including PascalVODKA.
 
-**Smooth again with Kerosene loaded.** Once Wear Their Look had been used, Kerosene could cost frames every session,
-even with the look off: a stutter on a fixed rhythm, and for some players 2 FPS until it was unloaded. That's fixed, and
-deleting `wear_look.ini` is no longer needed. Restore Original Character finishes in one go with a nail job on, a look of
-Jason's or Lucia's own model no longer leaves a rebuild loop behind, and when the game keeps putting a look back the
-guard stays paused until you press Restore. The menu no longer blacks out the game or freezes it (#47), and shows once
-with Lossless Scaling or Magpie (#61): ViceHook 0.3.4. A DualSense's adaptive triggers and light bar work again under
-LarpCity and larp's other forks (#108: the installer no longer adds SDL3.dll where larp reads PlayStation pads itself,
-and takes out the copy it added before). Snow is off by default. A few small hitches every second or two are gone for everyone too, and
-The menu window repaints only the part that changed (ViceHook 0.3.4), and `perf_log=1` in `settings.ini` logs what each of
-Kerosene's steps costs, and ViceHook's. Thanks to nathanielpj90-ctrl (#116, #117),
-GoodSmarts (#124), Syarx (#66), Eisbrecher17, olegend965 and BryanHf2 (#119) and Gage97022751 (#123). Also fixed:
-Heat during a chase (Gamen0ut, #114), Traffic and Pedestrian Density None that really empty the streets (akarakalp,
-#111; reported by ryleymcc, #52), and deleting a vehicle you sit in (akarakalp, #112). The black screen's cause and fix:
-DeVerino-DVR (#47, reported by lol9h); the double menu: SgtBlade and BlueRigby (#61).
+## Build from source
 
-## New in 0.11.0
+Install Python 3.11+, Git and Visual Studio 2022 with Desktop development with C++ and a Windows SDK. The ViceHook SDK is included. Tests use Ubuntu or WSL with g++, Python 3 and bash.
 
-**Become anyone and keep the story, outfits that come back 1:1, any menu row on a key, Auto Drive, Super Jump, Heat,
-and the menu in eight languages.**
+```powershell
+python maintenance/project.py build
+python maintenance/project.py test
+```
 
-- **Wear Their Look:** look like any character while staying Jason or Lucia, so missions, the phone and shops keep
-  working; **Restore Original Character** always brings you back exactly as you were. A model you become fights like
-  your character, and **Phone Guard** stops the Contacts crash.
-- **Outfits 1:1:** saved outfits come back piece for piece in about a second, 15 slots and more; all 6,311 wardrobe
-  pieces are named and in the right lists, plus Extra Pieces and Jason's and Lucia's mission looks.
-- **Key Bindings:** any key, a combination like Alt+E or two pad buttons run any menu row with the menu closed. Every
-  hotkey can be a pad combo, and ViceHook's Reload Plugins can leave Insert.
-- **Remember Options:** your switches, numbers and lists come back every time you play.
-- **Player:** Heat (end the police search after a chase), Fast Health Regeneration, Armour Vest, Super Jump up to 50 m.
-- **Vehicles:** Auto Drive to the waypoint or any place, Grip, Vehicle Jump, a Police Siren on any car or bike.
-- **Languages:** French, German, Latin American Spanish, Brazilian Portuguese, Russian and Turkish join English and
-  Chinese, with the game's own names for clothing, vehicles and weapons.
-- **Also:** a reorganized menu (11 pages, each on one screen), an update check, NEW tags, a Christmas banner.
+## Next checks and contributions
 
-Every change, with credits, is in the [changelog](CHANGELOG.md).
+Record repeated landings on different bikes with both seats and both No Ragdoll settings. Retest after any change to game build or native definitions.
 
-## Install
+Start a focused branch from develop. Include reproducible tests and separate simulator evidence from gameplay observations. Follow the [development guide](DEVELOPMENT.md) and [contribution guidelines](CONTRIBUTING.md). Keep game content, settings and raw connection logs out of submissions.
 
-1. Download the zip for your build (the table at the top) from [kerosene.gg/download](https://kerosene.gg/download/).
-2. Extract it and double-click **`install.bat`**: **[1]** finds your game, or **[2]** drag in your emulator's .exe
-   ([which one?](#which-exe-do-i-drag-in)). It backs up what it replaces, needs no admin rights and nothing from the
-   internet.
-3. Start the game and press the menu key:
+[Upstream documentation](https://github.com/ACDevkit/Kerosene) Â· [License](LICENSE) Â· [ViceHook notices](sdk/vicehook/NOTICE.md)
 
-| Emulator | Menu key |
-|---|---|
-| VIctory, foxhound, Ocean Drive | **F7** |
-| darner | **F6** |
-| larp, GIMZZY's build, larp-amd, LarpCity, MiniXS, bandaid, Vodka | **F4** |
-| Nerr | **F5** |
-| Any, on a pad | **RB + d-pad left** (R1 + left) |
+Unofficial community modification. Use your own copy of the game. No affiliation with Rockstar Games or Take-Two Interactive.
 
-### Which .exe do I drag in?
-
-Start the game, press **Ctrl+Shift+Esc**, go to **Details**, right-click your emulator's .exe and pick **Open file
-location**: a folder opens with it selected. Close the game, run `install.bat`, press **2**, drag that .exe in and press
-Enter.
-
-**1. Find it.** Start the game, press **Ctrl+Shift+Esc**, go to **Details** and find your emulator's .exe (the table
-below says which one).
-
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/5c43d157-2083-472a-81ad-18f623a956c4" alt="Task Manager's Details tab with larp.exe selected" width="100%">
-</p>
-
-**2. Open its folder.** Right-click it and pick **Open file location**: a folder opens with the .exe selected. Leave
-that folder open and close the game.
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/2d5fd303-1e26-4acd-b3f0-8b48de2f9c75" alt="Right-click larp.exe, Open file location: its folder opens with larp.exe selected" width="100%">
-</p>
-
-**3. Drag it in.** Run `install.bat`, press **2**, drag that .exe onto the window and press **Enter**.
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/3d3e0033-87cf-4ef2-8147-54eb56b41ba0" alt="install.bat: press 2, drag larp.exe in, press Enter" width="100%">
-</p>
-
-| Your build | Drag in | Zip |
-|---|---|---|
-| larp (CNF), GIMZZY's build, larp-amd, LarpCity, Nerr | `larp.exe` | larp |
-| Vodka | `vodka.exe` | larp |
-| bandaid | `bandaid.exe` | larp |
-| MiniXS | `MiniXS.exe` | larp |
-| VIctory | `victory.exe` | victory-darner |
-| foxhound | `foxhound.exe` | victory-darner |
-| Ocean Drive | `OceanDrive.exe` | victory-darner |
-| darner | `darner.exe` | victory-darner |
-
-Not a launcher (`vodka-launcher.exe`, `larp-launcher.exe`, `Nerr Launcher.exe`) and not the game's own .exe.
-
-**Updating:** close the game and double-click **`update.bat`** (in the zip and in your `Kerosene` folder). It finds
-every copy, checks the download against the release's SHA-256 list and keeps your settings. Installing by hand, per
-emulator, uninstalling and troubleshooting: [release/INSTALL.txt](release/INSTALL.txt) (larp and its forks:
-[release/INSTALL-larp.txt](release/INSTALL-larp.txt)), also in each zip. Keep only **one** copy of Kerosene in the mods
-folder. Linux: a user runs it on larp under Wine/Proton (install into larp's folder inside its Wine prefix).
-
-## Features
-
-- **Player:** God Mode, health regeneration, armour, No Ragdoll, No Vehicle Ejection on motorcycles and bicycles,
-  Run Speed up to 5x, Super Jump, Unlimited Focus, invisibility, wanted level (6 stars, lock), Heat, Criminal Profile and
-  Relationship, Noclip, First Person, cash and BuckMe (with locks)
-- **Model Changer:** become any of 2,535 peds (310 animals, with controls to attack, jump, call and fly), Wear Their
-  Look, Play as / Copy Nearest NPC, Saved NPCs, Saved Character Looks
-- **Wardrobe:** the game's whole 6,311-piece catalog for Jason, Lucia and any ped, outfits 1:1, Character Looks, Take
-  Off Everything, Body Shape (EXP)
-- **Weapons:** every weapon by name, infinite ammo, explosive / incendiary rounds, one-hit kills, Loadouts
-- **Vehicles:** all 327 models by their real names, every version and preset (police, taxi, lifeguard, special kits),
-  a Mod Shop with every slot and part, Wheels & Tires, Saved Vehicles (1:1, up to 200), Brake Power, repair and
-  performance, custom paint, nitrous, Police Siren, Auto Drive, Grip, Vehicle Jump, fuel and keys, no trackers
-- **Spawner:** vehicles, peds and bodyguards that follow you and fight for you
-- **Teleport:** waypoint, undo, saved spots, 1,414 named places, coordinates; always lands on the ground
-- **World:** time and every weather type, Clear Area, Reveal Map, traffic and ped density, riots, gravity
-- **Director tools:** freecam, Ghost Observer, Clean Recording Mode, slow motion, speedometer, ESP and minimap blips,
-  1,424 animations, NPC Inspector
-- **Menu:** Remember Options, Key Bindings, hotkeys on keyboard or pad, 8 languages, custom themes, addons
-
-Every feature, with its status, is in [docs/FEATURES.md](docs/FEATURES.md).
-
-**Badges:** no badge = checked in the game; **EXP** = built on natives not yet confirmed in game (Settings >
-Experimental Options locks them); **N/A** = no native for it in 1.0.2.1 yet (the row names the alternative).
-*Settings > Advanced > Diagnostics* checks the natives live.
-
-## Languages
-
-English (default), 简体中文 (by [xuanwoa](https://github.com/xuanwoa)), Français, Deutsch, Español (Latinoamérica),
-Português (Brasil), Русский and Türkçe: **Settings > Language**, then reload the plugins (saved as `language=fr-FR` and
-so on in `Kerosene\settings.ini`). Clothing, vehicle and weapon names are the game's own in each of its languages;
-anything not translated yet shows in English. To translate: [docs/TRANSLATING.md](docs/TRANSLATING.md).
-
-## Controls
-
-| | Keyboard | Pad (Xbox / PlayStation) |
-|---|---|---|
-| Open / close | F7 / F6 / F4 / F5 (see Install)* | RB + d-pad left (R1 + left)* |
-| Move / change value | Arrows (or Num 8 2 4 6) | d-pad |
-| Select / Back | Enter (Num 5) / Backspace or - (Num 0) | A / B (cross / circle) |
-| Ghost Observer / Noclip / First Person / Clean recording | F9 / F11 / F5 / F8 under VIctory* | two buttons you pick* |
-| Any row of the menu (Key Bindings) | a key or combination you pick | two buttons you pick |
-| Noclip, freecam | WASD, Space/E up, Ctrl/Q down, Shift fast, Alt slow | sticks, triggers |
-
-\* Change them in **Settings > Hotkeys** (press a row, then the key, or hold one pad button and press another; Esc
-gives it no key). The automatic keys avoid each emulator's own; the full list is in
-[release/INSTALL.txt](release/INSTALL.txt). Xbox, PlayStation and Switch Pro pads work over USB or Bluetooth with nothing
-to install, and WASD still drives while the menu is open.
-
-## Addons
-
-Other plugins can add pages under **Addons**: drop the addon's `.asi` next to `Kerosene.asi`. Each can be switched off
-in Settings > Advanced > Addon Settings, and one that keeps crashing is switched off for you. Only install addons you
-trust. Making one takes a single C header and two functions: [docs/ADDONS.md](docs/ADDONS.md) and the examples in
-`examples\` (addon API by [NaVAWU](https://github.com/NaVAWU), [pull request #30](https://github.com/ACDevkit/Kerosene/pull/30)).
-
-## Known limits (alpha)
-
-Liveries and part upgrades, playing a single animation clip and skipping a mission have no native in 1.0.2.1 yet. While
-you play as another model the story can't find Jason or Lucia (use Wear Their Look instead). Cash is for build 1.0.2.1
-only. The full list, with reasons: [docs/KNOWN-LIMITS.md](docs/KNOWN-LIMITS.md).
-
-## Building from source
-
-Install Visual Studio 2022+ (or the Build Tools) with **Desktop development with C++** and double-click `build.bat`: it
-writes `build\Kerosene.asi`. `release.bat` also makes the two zips and their SHA-256 list in `dist\`. Details, the code
-layout and the research notes: [docs/DEVELOPING.md](docs/DEVELOPING.md).
 
 ## Credits
 
