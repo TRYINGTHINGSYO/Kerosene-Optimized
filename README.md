@@ -1,18 +1,18 @@
 # Kerosene Optimized
 
-**v0.11.1-alpha+nve.3 Â· Experimental Â· Windows x64**
+**v0.11.1-alpha+nve.3 · Experimental · Windows x64**
 
 Modified by TRYINGTHINGSYO from [ACDevkit and the Kerosene contributors](https://github.com/ACDevkit/Kerosene) at `9bdbe08`.
 
 An offline story-mode menu for GTA VI, Xbox Series build **1.0.2.1**. Keep your seat during a motorcycle or bicycle crash while retaining normal dismounts. The toggle is off by default.
 
-[**Download the experimental update**](https://github.com/TRYINGTHINGSYO/Kerosene-Optimized/releases/tag/v0.11.1-alpha%2Bnve.3) Â· [Install and roll back](INSTALL.md) Â· [All releases](https://github.com/TRYINGTHINGSYO/Kerosene-Optimized/releases) Â· [File inventory](INVENTORY.md) Â· [Changelog](CHANGELOG.md)
+[**Download the experimental update**](https://github.com/TRYINGTHINGSYO/Kerosene-Optimized/releases/tag/v0.11.1-alpha%2Bnve.3) · [Install and roll back](INSTALL.md) · [All releases](https://github.com/TRYINGTHINGSYO/Kerosene-Optimized/releases) · [File inventory](INVENTORY.md) · [Changelog](CHANGELOG.md)
 
 ![Upstream Kerosene preview](art/kerosene-menu-showcase.png)
 
 ## Custom changes
 
-- Open **Player â†’ Health & Abilities â†’ No Vehicle Ejection**, below No Ragdoll. Remember Options saves the choice.
+- Open **Player → Health & Abilities → No Vehicle Ejection**, below No Ragdoll. Remember Options saves the choice.
 - Protect the local driver or passenger every frame. Use the bike query and a model-category fallback. Leave cars and voluntary exits alone.
 - Cover inverted landings and prevent No Ragdoll from clearing the riding task. Restore normal knock-off mode and clear only the flag the plugin added when the rider changes, dismounts or turns protection off.
 - Gate the feature on game build and native availability. The eight locale files include the label and help. Tests cover both seats, flag ownership, reloads and dismounts.
@@ -40,7 +40,7 @@ Record repeated landings on different bikes with both seats and both No Ragdoll 
 
 Start a focused branch from develop. Include reproducible tests and separate simulator evidence from gameplay observations. Follow the [development guide](DEVELOPMENT.md) and [contribution guidelines](CONTRIBUTING.md). Keep game content, settings and raw connection logs out of submissions.
 
-[Upstream documentation](https://github.com/ACDevkit/Kerosene) Â· [License](LICENSE) Â· [ViceHook notices](sdk/vicehook/NOTICE.md)
+[Upstream documentation](https://github.com/ACDevkit/Kerosene) · [License](LICENSE) · [ViceHook notices](sdk/vicehook/NOTICE.md)
 
 Unofficial community modification. Use your own copy of the game. No affiliation with Rockstar Games or Take-Two Interactive.
 
