@@ -5,6 +5,13 @@ Kerosene was called Vice VI up to 0.4.2-alpha; entries before 0.5.0 use the old 
 Versions follow MAJOR.MINOR.PATCH with a tag while in development (`-alpha`, `-beta`). The version lives in
 `src/version.h`; bump it and add an entry here for every build you hand out.
 
+## 0.11.0-alpha+nve.1 (2026-12-13, local build)
+
+**No Vehicle Ejection** is under Player > Health & Abilities, directly below No Ragdoll.
+It applies the game's knock-off protection to the local rider or passenger on motorcycles and bicycles.
+Getting off, switching characters or disabling the option releases the previous rider.
+Remember Options saves the toggle. Requires game build 1.0.2.1 and a compatible ViceHook.
+
 ## 0.11.0-alpha (2026-12-11)
 
 **Become anyone and keep the story, outfits that come back 1:1, any menu row on a key, Auto Drive, Super Jump, Heat,
