@@ -370,6 +370,7 @@ static bool g_simJumping = false;  // IS_PED_JUMPING for the player (Super Jump)
 // Auto Drive (KEROSENE_SIM_DRIVE): the player in the driver's seat of g_playerVeh, the car's speed, the waypoint.
 static bool g_simSeat = false, g_simWaypoint = true;
 static bool g_simOnBike = false;
+static bool g_simTransientOnFoot = false;
 static int g_simRiderSeat = -1;
 static float g_simCarSpeed = 0.f, g_simWpX = 500.f, g_simWpY = 600.f;
 static BYTE g_simPadRT = 0, g_simPadLT = 0;
@@ -498,7 +499,7 @@ uint64_t* nativeCall() {
     else if (n == "APPLY_FORCE_TO_ENTITY" && E(0) == g_playerPed && c.size() > 4 && c[2] == 1) {  // cells: ped (2), type, force xy, z, ...
         Ent* e = ent(0); const float lx = fcell(c[3]), ly = fcell(c[3], 1), h = e ? e->h : 0.f;
         g_simPushX += lx * std::cos(h) - ly * std::sin(h); g_simPushY += lx * std::sin(h) + ly * std::cos(h); }
-    else if (n == "IS_PED_ON_FOOT") g_ret[0] = E(0) == g_playerPed && !alive(g_playerVeh);
+    else if (n == "IS_PED_ON_FOOT") g_ret[0] = E(0) == g_playerPed && (g_simTransientOnFoot || !alive(g_playerVeh));
     else if (n == "IS_PED_ON_ANY_BIKE") g_ret[0] = E(0) == g_playerPed && g_simOnBike;
     else if (n == "CLEAR_PED_TASKS_IMMEDIATELY") { dropCombat(E(0)); if (E(0) == PLAYER && alive(g_playerVeh)) {
         if (g_simLateExit > 0) { if (!g_simExitIn) g_simExitIn = g_simLateExit; }
@@ -952,6 +953,7 @@ static bool simCalledWith(const std::string& name, uint64_t a0, uint64_t a1, dou
 // No Vehicle Ejection: save in one session, restore and switch off in the next.
 static int ejectionRun(int phase) {
     const char* setter = "SET_PED_CAN_BE_KNOCKED_OFF_VEHICLE";
+    auto tiltFlag = [](uint64_t ped) -> bool& { return g_pflags[{ped, 1107}]; };
     const char* key = "remember.player.No Vehicle Ejection";
     W[PLAYER].model = PLAYER_KEY;
     g_pedOk.insert(PLAYER_KEY);
@@ -977,18 +979,42 @@ static int ejectionRun(int phase) {
         frames(10);
         CHECK(countCalls(setter, passenger) == 10 && simCalledWith(setter, PLAYER, 1, passenger), "motorcycle passenger protected");
         CHECK(!countCalls("SET_PED_CAN_RAGDOLL"), "does not need No Ragdoll");
+        CHECK(tiltFlag(PLAYER), "tilt protection set before landing");
+        CHECK(selectRow("No Ragdoll", 60), "enable No Ragdoll alongside the bike toggle");
+        tap(VK_RETURN); frames(3);
+        g_simTransientOnFoot = true;
+        g_simInAir = g_simCarAir = true;
+        g_simUpright = -1.f;
+        W[g_playerVeh].z = 30.f;
+        frames(3);
+        for (int i = 0; i < 20; ++i) { W[g_playerVeh].z -= 0.5f; frame(); }
+        tiltFlag(PLAYER) = false; // simulated game reset just before touchdown
+        g_simInAir = g_simCarAir = false;
+        frame();
+        CHECK(tiltFlag(PLAYER), "inverted landing restores the rider flag on the next tick");
+        frames(24);
+        CHECK(alive(g_playerVeh) && !countCalls("CLEAR_PED_TASKS_IMMEDIATELY", t) &&
+              !countCalls("SET_ENTITY_VELOCITY", t), "No Ragdoll cannot clear the bike task on an inverted landing");
+        g_simTransientOnFoot = false;
+        g_simUpright = 1.f;
+        tap(VK_RETURN); frames(3);
         const uint64_t other = newEnt(0, PLAYER_KEY, 0, 0, 0, 0);
+        tiltFlag(other) = true;
         g_playerPed = other; frames(3);
+        CHECK(!tiltFlag(PLAYER) && tiltFlag(other), "character switch releases our tilt flag");
         CHECK(simCalledWith(setter, PLAYER, 0, t) && simCalledWith(setter, other, 1, t), "switch restores previous rider");
         g_playerPed = PLAYER; frames(3);
+        CHECK(tiltFlag(other) && tiltFlag(PLAYER), "leave the other character's pre-existing flag alone");
         CHECK(simCalledWith(setter, other, 0, t), "switch back restores the other rider");
         g_simOnBike = false; g_playerVeh = 0;
         const double exitTime = g_simTime + g_simStep;
         frames(10);
         CHECK(countCalls(setter, exitTime) == 1 && simCalledWith(setter, PLAYER, 0, exitTime), "voluntary exit resets once");
+        CHECK(!tiltFlag(PLAYER), "voluntary exit restores tilt behavior");
         g_playerVeh = newEnt(1, mkey("buffalo"), 0, 0, 0, 0);
         frames(3);
         CHECK(countCalls(setter, exitTime) == 1, "car left alone");
+        CHECK(!tiltFlag(PLAYER), "no tilt flag in cars");
         g_playerVeh = newEnt(1, mkey("bmx"), 0, 0, 0, 0);
         const double bicycle = g_simTime + g_simStep;
         frames(10);
@@ -997,13 +1023,16 @@ static int ejectionRun(int phase) {
         const double pedalling = g_simTime + g_simStep;
         frames(10);
         CHECK(countCalls(setter, pedalling) == 10 && simCalledWith(setter, PLAYER, 1, pedalling), "bicycle driver protected");
+        CHECK(tiltFlag(PLAYER), "bicycle protected from tilt ejection");
         CHECK(!countCalls("SET_PED_INTO_VEHICLE") && !countCalls("SET_ENTITY_COORDS") &&
               !countCalls("CLEAR_PED_TASKS_IMMEDIATELY") && !countCalls("SET_ENTITY_VELOCITY"), "no reseating, teleport, task or velocity changes");
     } else {
         CHECK(simCalledWith(setter, PLAYER, 1, 0), "remembered protection active on restart");
+        CHECK(tiltFlag(PLAYER), "tilt protection active after reload");
         const double t = g_simTime + g_simStep;
         tap(VK_RETURN); frames(90);
         CHECK(countCalls(setter, t) == 1 && simCalledWith(setter, PLAYER, 0, t), "disabled while mounted restores default once");
+        CHECK(!tiltFlag(PLAYER), "disabled while mounted clears our tilt flag");
         CHECK(!simRemembered().count(key), "default removed from settings.ini");
     }
     CHECK(g_argMismatch.empty(), "native cell counts match NativeDB");

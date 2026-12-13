@@ -458,10 +458,16 @@ void moneyLockTick(double now) {
 // Build 1.0.2.1: the handler at RVA 0x4BF8DA0 takes a VM context. ViceHook pushes the
 // two-cell ped and an integer mode. Mode 1 blocks knock-off, 0 is the game's reset.
 constexpr int kKnockOffDefault = 0, kKnockOffNever = 1;
+// On 1.0.2.1 the tilt check (0x560A20) asks 0x5607D0 with its second argument
+// set. Mode 1 has a vehicle-type exception here unless ped flag 1107 is set.
+// Both flag banks are checked (+0x9A and +0x126, bit 3). Use the SDK for both.
+constexpr int kProtectInvertedRider = 1107;
 Ped g_protectedRider;
+bool g_addedTiltProtection = false;
 
 bool ejectionSupported() {
-    static const bool ok = getGameVersion() == KEROSENE_GAME_BUILD && game::nativeOk(0xE4B883B7859ACA96ull);
+    static const bool ok = getGameVersion() == KEROSENE_GAME_BUILD && game::nativeOk(0xE4B883B7859ACA96ull) &&
+                           game::nativeOk(0x376D4AEC811ACEE7ull) && game::nativeOk(0x40BE3B9CE6EC01B3ull);
     return ok;
 }
 
@@ -477,11 +483,19 @@ bool ridingBike(const Ped& p) {
 
 void protectRider(const Ped& rider) {
     if (rider != g_protectedRider) {
-        if (game::exists(g_protectedRider))
+        if (game::exists(g_protectedRider)) {
             PED::SET_PED_CAN_BE_KNOCKED_OFF_VEHICLE(g_protectedRider, kKnockOffDefault);
+            if (g_addedTiltProtection) PED::SET_PED_CONFIG_FLAG(g_protectedRider, kProtectInvertedRider, FALSE);
+        }
         g_protectedRider = rider;
+        g_addedTiltProtection = false;
     }
-    if (rider.valid()) PED::SET_PED_CAN_BE_KNOCKED_OFF_VEHICLE(rider, kKnockOffNever);
+    if (!rider.valid()) return;
+    if (!PED::GET_PED_CONFIG_FLAG(rider, kProtectInvertedRider)) {
+        PED::SET_PED_CONFIG_FLAG(rider, kProtectInvertedRider, TRUE);
+        g_addedTiltProtection = true;
+    }
+    PED::SET_PED_CAN_BE_KNOCKED_OFF_VEHICLE(rider, kKnockOffNever);
 }
 
 // No Ragdoll. SET_PED_CAN_RAGDOLL alone, re-applied every half second, didn't keep you on your feet: at six stars
@@ -1086,7 +1100,9 @@ void tick(double now) {
             resetFallTrack();
         }
         holdUp(p);  // every frame: see holdUp
-        recoverStuckFall(p, now);
+        // A bike landing must never trigger the on-foot task clear.
+        if (g_protectedRider == p) resetFallTrack();
+        else recoverStuckFall(p, now);
     }
     if (S.regen) regenTick(p, now);
     vestTick(p, now);
