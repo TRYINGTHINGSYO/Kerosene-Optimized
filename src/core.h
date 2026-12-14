@@ -184,6 +184,7 @@ void validateSome(int budget);   // a few model checks per frame until done
 int checked(Kind k);
 int accepted(Kind k);
 bool validationDone();
+uint64_t catalogRevision();
 const Model* find(Kind k, uint64_t key);
 std::string prettyName(const std::string& name);  // "sandking_4dr" -> "Sandking 4dr"
 // A vehicle's name on screen (0.11.1): the language's name for it, else the game's English name (title=), else prettyName.

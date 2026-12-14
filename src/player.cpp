@@ -477,8 +477,21 @@ bool ridingBike(const Ped& p) {
     if (game::nativeOk(0x94C74948338D2A83ull) && PED::IS_PED_ON_ANY_BIKE(p)) return true;
     const Vehicle v = PED::GET_VEHICLE_PED_IS_USING(p, FALSE);
     if (!v.valid()) return false;
-    const auto* model = models::find(models::VEHICLES, game::modelOf(v));
-    return model && model->category == "Motorcycles & Bicycles";
+    // Cache only until the next catalog reload. Re-read the current
+    // model key every tick so a reused handle or direct swap is never stale.
+    static uint64_t previousKey = 0;
+    static bool previousBike = false;
+    const uint64_t key = game::modelOf(v);
+    if (!key) return false;
+    static uint64_t previousRevision = 0;
+    const uint64_t revision = models::catalogRevision();
+    if (key != previousKey || revision != previousRevision) {
+        previousRevision = revision;
+        const auto* model = models::find(models::VEHICLES, key);
+        previousBike = model && model->category == "Motorcycles & Bicycles";
+        previousKey = key;
+    }
+    return previousBike;
 }
 
 void protectRider(const Ped& rider) {

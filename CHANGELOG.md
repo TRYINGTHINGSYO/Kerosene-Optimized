@@ -2262,3 +2262,9 @@ Added
 ## 0.1.0 (2026-12-02)
 
 CustomMenu: UI framework only (themed menu, submenus, scrolling, four control types, placeholder sections).
+
+## Unreleased rider classification
+
+- Reuse the most recent fallback model lookup until the model or catalog changes. No native state is cached.
+- Added five simulated checks for handle reuse, missing models and catalog reloads.
+- Next steps are per-loader frame timing, vehicle transition checks and a search accessibility design review against upstream #147.

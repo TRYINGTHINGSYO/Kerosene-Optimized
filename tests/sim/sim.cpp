@@ -1024,6 +1024,20 @@ static int ejectionRun(int phase) {
         frames(10);
         CHECK(countCalls(setter, pedalling) == 10 && simCalledWith(setter, PLAYER, 1, pedalling), "bicycle driver protected");
         CHECK(tiltFlag(PLAYER), "bicycle protected from tilt ejection");
+        W[g_playerVeh].model = mkey("buffalo"); frame();
+        CHECK(!tiltFlag(PLAYER), "same vehicle handle with car model releases rider");
+        W[g_playerVeh].model = 0; frame();
+        CHECK(!tiltFlag(PLAYER), "missing model never reuses a positive classification");
+        W[g_playerVeh].model = mkey("bmx"); frame();
+        CHECK(tiltFlag(PLAYER), "cycle fallback recovers as the model becomes available");
+        // Reload with a changed classification and the same physical handle and model.
+        models::load();
+        for (auto& item : models::list(models::VEHICLES))
+            if (item.key == mkey("bmx")) item.category = "Other";
+        frame();
+        CHECK(!tiltFlag(PLAYER), "reloaded non-cycle classification releases the cached rider");
+        models::load(); frame();
+        CHECK(tiltFlag(PLAYER), "stock cycle classification returns after reload");
         // Exercise repeated seat transitions without a dismount between them.
         for (int seat : {0, -1, 0, -1}) {
             g_simRiderSeat = seat;

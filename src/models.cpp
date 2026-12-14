@@ -14,6 +14,7 @@
 
 namespace models {
 namespace {
+uint64_t g_catalogRevision = 0;
 std::vector<Model> g_list[2];
 std::vector<Category> g_cats[2];
 size_t g_next[2] = {0, 0};
@@ -105,7 +106,10 @@ void loadKind(Kind k, const wchar_t* file, const char* const (&fallback)[N]) {
 }
 }  // namespace
 
+uint64_t catalogRevision() { return g_catalogRevision; }
+
 void load() {
+    ++g_catalogRevision;
     loadKind(VEHICLES, L"vehicles.txt", kDefaultVehicles);
     loadKind(PEDS, L"peds.txt", kDefaultPeds);
 }

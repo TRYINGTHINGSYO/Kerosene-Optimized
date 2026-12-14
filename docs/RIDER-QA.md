@@ -14,3 +14,13 @@ Use a motorcycle and bicycle where seats exist. Compare level and inverted landi
 Record ejections, unexpected task resets and stuck controls separately. Verify manual exit, seat swap, car entry,
 character change and remount. Restart and verify persisted settings. Record unavailable seats as unsupported.
 Stop on crash, keep sanitized logs, and restore the disposable copy. Simulator assertions cannot establish physics results.
+
+## Catalog and performance regression
+
+With the optional toggle on and the native bike query unavailable, check an unchanged bike,
+a direct car swap, and a reloaded list where the same model changes category. Recheck after
+restoring the original test catalog. Never edit the working installation. Capture five matched
+60-second runs with the menu closed, open and scrolling on each loader. Compare frame-time
+medians and tails with the original build and repeat with the option disabled. Record game and
+loader build IDs and a sanitized error category only. Keep raw logs local. Restore the saved
+test plugin and test catalog to roll back.
