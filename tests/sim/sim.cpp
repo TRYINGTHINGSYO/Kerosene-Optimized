@@ -1024,6 +1024,23 @@ static int ejectionRun(int phase) {
         frames(10);
         CHECK(countCalls(setter, pedalling) == 10 && simCalledWith(setter, PLAYER, 1, pedalling), "bicycle driver protected");
         CHECK(tiltFlag(PLAYER), "bicycle protected from tilt ejection");
+        // Exercise repeated seat transitions without a dismount between them.
+        for (int seat : {0, -1, 0, -1}) {
+            g_simRiderSeat = seat;
+            tiltFlag(PLAYER) = false;
+            frame();
+            CHECK(tiltFlag(PLAYER), "bike seat transition repairs game reset immediately");
+        }
+        // A direct bike to car swap must release only our flag, once.
+        const double swapTime = g_simTime + g_simStep;
+        g_playerVeh = newEnt(1, mkey("buffalo"), 0, 0, 0, 0);
+        g_simOnBike = false;
+        frames(6);
+        CHECK(!tiltFlag(PLAYER) && countCalls(setter, swapTime) == 1, "bike to car releases once without on-foot frame");
+        g_playerVeh = newEnt(1, mkey("sanchez"), 0, 0, 0, 0);
+        g_simOnBike = true;
+        frame();
+        CHECK(tiltFlag(PLAYER), "direct car to motorcycle restores protection immediately");
         CHECK(!countCalls("SET_PED_INTO_VEHICLE") && !countCalls("SET_ENTITY_COORDS") &&
               !countCalls("CLEAR_PED_TASKS_IMMEDIATELY") && !countCalls("SET_ENTITY_VELOCITY"), "no reseating, teleport, task or velocity changes");
     } else {
